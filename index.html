@@ -84,6 +84,10 @@ thead th.msel{background:var(--oro)}
 td.v.sube{color:var(--bien);font-weight:700} td.v.baja{color:var(--mal);font-weight:700}
 td.cero{background:var(--aviso-suave);color:var(--aviso);font-weight:700}
 td.max{background:var(--bien-suave);font-weight:800;color:var(--bien)}
+td.ac{background:var(--oro-suave);font-weight:700}
+thead th.acT,thead tr.s th.ac{background:var(--oro)}
+tr.tot td.ac{background:#F3E3B0}
+@media (min-width:900px){.ac,.acT{position:sticky}.acT{right:0;z-index:3}.ac1{right:158px;width:84px;min-width:84px}.ac2{right:74px;width:84px;min-width:84px}.ac3{right:0;width:74px;min-width:74px}thead tr.s th.ac{z-index:3}td.ac{z-index:1}td.ac1,th.ac1{box-shadow:-3px 0 4px -2px rgba(0,0,0,.18)}}
 tr.tot td{font-weight:800;border-top:2px solid var(--teal);background:#F6FBFB}
 tr.tot td.dia{background:#F6FBFB}
 footer{color:var(--tinta2);font-size:12px;margin-top:16px}
@@ -161,7 +165,7 @@ footer{color:var(--tinta2);font-size:12px;margin-top:16px}
 
   <section class="tarjeta">
     <h2>Venta diaria comparativa mes a mes</h2>
-    <div class="sub">Total = mes completo · Comp. = año anterior hasta el mismo último día con venta · Prom. = promedio diario.
+    <div class="sub">Total = mes completo · Comp. = año anterior hasta el mismo último día con venta del año actual · Prom. = promedio diario · Acumulado año = suma de todos los meses · %Var mayor a 999% se muestra como &gt;999%.
       <span class="pill" style="background:var(--aviso-suave);color:var(--aviso)">día con venta $0</span>
       <span class="pill sube">mejor día del mes</span></div>
     <div class="tabla-wrap"><table id="tabla"></table></div>
@@ -169,7 +173,7 @@ footer{color:var(--tinta2);font-size:12px;margin-top:16px}
   <footer id="pie"></footer>
 </main>
 
-<script id="datos-iniciales" type="application/json">{"anio":2026,"anioAnt":2025,"act":[[0,500,414,452,665,927,2224,2875,559,2742,293,1481,238,439,1103,1505,1030,887,957,4371,675,3131,2377,202,745,995,1597,963,2978,6240,5476],[441,558,878,1718,808,2294,828,732,2565,4764,2087,356,571,36,1441,1024,2735,1759,2321,2284,1562,1487,2979,2856,2379,3528,5561,10203,null,null,null],[381,4227,2212,287,1419,1380,1076,289,2692,3112,1749,515,734,858,52,4725,770,1375,1885,1722,2079,245,3053,3501,1229,2533,4113,1108,2159,3910,7944],[893,1244,158,158,760,177,351,3973,2585,5994,851,183,1168,1626,822,961,1693,0,59,5709,2207,2554,2268,1458,1608,1361,945,1792,4169,7623,null],[0,1025,635,851,9873,1465,21,2146,0,1470,1297,1176,1089,805,1756,180,672,932,1995,1343,2558,1142,1912,0,1766,209,664,398,984,4624,2359],[4510,655,1426,1592,670,10,189,2541,2757,1952,1978,2672,484,590,1995,1049,1056,2230,1295,3176,345,1439,2516,3610,1859,2234,5014,2999,762,2099,null],[515,733,267,209,0,2173,1017,21,1046,4225,167,848,665,1131,2240,1143,1773,501,171,2127,2043,2753,1980,473,1265,11,2311,1940,2411,5063,5732],[1412,739,1909,704,1121,1047,593,670,394,2158,965,1509,934,807,1358,95,903,3367,1727,875,2745,1223,1265,3493,1750,736,3243,3917,2003,1902,4382],[1180,1310,114,763,0,172,11,1718,1228,4091,311,183,1032,1160,1523,723,1557,1004,673,575,2254,2108,1344,1359,1432,824,131,978,3247,3542,null],[2199,701,271,500,1741,703,978,648,1826,1632,1617,1511,1283,1508,1627,527,511,1121,1598,4285,2512,1918,1853,691,792,3172,1871,3889,4638,3046,6007],[73,1256,727,774,787,392,296,496,1698,721,11782,3975,1461,1261,175,1108,869,1068,666,2218,2883,1327,2350,3285,1026,880,2846,2035,2629,12382,null],[320,415,118,1856,0,91,1583,1838,716,1560,1646,477,673,966,980,0,428,205,789,220,1840,null,null,null,null,null,null,null,null,null,null]],"ant":[[0,787,464,214,173,1733,386,2339,456,1759,490,109,1100,49,196,1318,514,817,0,182,799,419,271,1048,27,583,1000,247,9029,5153,972],[657,1359,1049,3235,2100,569,825,738,198,1443,2277,477,949,566,341,230,789,764,2580,1193,1635,1221,197,2083,1963,2531,6270,11014,null,null,null],[0,427,703,2914,1660,2249,602,692,946,4030,1048,830,2703,2270,63,345,2528,1733,3331,1349,2364,351,860,6104,1080,2919,1125,2199,506,1043,2024],[2275,2659,2659,1385,406,255,1793,902,830,3217,2492,1089,1267,878,1370,1500,958,406,1033,936,2074,2541,627,3737,3116,1592,2504,3556,5113,3868,null],[2874,3771,11,1596,1073,3661,298,1067,1740,2777,737,2277,2240,1674,2276,668,246,506,2222,2806,2883,1296,2191,1311,610,5323,3260,2327,2278,6233,3491],[66,1632,1996,1950,621,603,0,429,493,3173,2431,1770,1301,186,32,1792,2423,1100,2349,4870,823,1449,3029,2568,2587,2236,3896,4513,2543,5424,null],[737,1083,1210,839,1608,649,2596,1528,3752,3953,2734,2153,848,2546,1546,1107,680,3061,717,1985,3709,2323,2264,2944,2165,1634,954,1938,3869,7296,2377],[2123,1050,99,3023,1861,1771,1948,1991,1128,1935,2676,851,2325,580,1457,880,512,1323,2314,4818,2720,1986,325,485,3775,3469,4945,3996,4784,3806,1427],[1525,1486,2760,2357,2093,1016,1533,2066,2623,3099,1408,1627,433,733,1896,115,1463,833,1629,3039,2257,3035,4245,1842,954,1752,2458,1731,4924,7139,null],[2904,1763,911,595,413,1497,1157,879,1091,1868,1563,885,431,1589,2175,473,2622,723,1769,5579,4037,2017,2250,1017,514,208,2910,1898,1604,3183,7215],[437,538,2044,751,991,1166,1907,547,688,4814,2726,1749,652,1983,1516,1451,906,680,1903,1325,1878,1436,1170,2098,3264,2387,228,11442,4887,3062,null],[159,361,1639,961,1183,355,358,2420,3037,2112,1417,754,571,180,689,398,92,0,594,1099,1918,1008,1482,424,818,333,2044,1450,1847,2516,4213]],"archivo":"Reporte Ventas Diarias BLEN USA 2026.xlsx","leido":"2026-12-22T15:23:25.857Z"}</script>
+<script id="datos-iniciales" type="application/json">{"anio":2026,"anioAnt":2025,"act":[[0,500,414,452,665,927,2224,2875,559,2742,293,1481,238,439,1103,1505,1030,887,957,4371,675,3131,2377,202,745,995,1597,963,2978,6240,5476],[441,558,878,1718,808,2294,828,732,2565,4764,2087,356,571,36,1441,1024,2735,1759,2321,2284,1562,1487,2979,2856,2379,3528,5561,10203,null,null,null],[381,4227,2212,287,1419,1380,1076,289,2692,3112,1749,515,734,858,52,4725,770,1375,1885,1722,2079,245,3053,3501,1229,2533,4113,1108,2159,3910,7944],[893,1244,158,158,760,177,351,3973,2585,5994,851,183,1168,1626,822,961,1693,0,59,5709,2207,2554,2268,1458,1608,1361,945,1792,4169,7623,null],[0,1025,635,851,9873,1465,21,2146,0,1470,1297,1176,1089,805,1756,180,672,932,1995,1343,2558,1142,1912,0,1766,209,664,398,984,4624,2359],[4510,655,1426,1592,670,10,189,2541,2757,1952,1978,2672,484,590,1995,1049,1056,2230,1295,3176,345,1439,2516,3610,1859,2234,5014,2999,762,2099,null],[515,733,267,209,0,2173,1017,21,1046,4225,167,848,665,1131,2240,1143,1773,501,171,2127,2043,2753,1980,473,1265,11,2311,1940,2411,5063,5732],[1412,739,1909,704,1121,1047,593,670,394,2158,965,1509,934,807,1358,95,903,3367,1727,875,2745,1223,1265,3493,1750,736,3243,3917,2003,1902,4382],[1180,1310,114,763,0,172,11,1718,1228,4091,311,183,1032,1160,1523,723,1557,1004,673,575,2254,2108,1344,1359,1432,824,131,978,3247,3542,null],[2199,701,271,500,1741,703,978,648,1826,1632,1617,1511,1283,1508,1627,527,511,1121,1598,4285,2512,1918,1853,691,792,3172,1871,3889,4638,3046,6007],[73,1256,727,774,787,392,296,496,1698,721,11782,3975,1461,1261,175,1108,869,1068,666,2218,2883,1327,2350,3285,1026,880,2846,2035,2629,12382,null],[320,415,118,1856,0,91,1583,1838,716,1560,1646,477,673,966,980,0,428,205,789,220,1840,null,null,null,null,null,null,null,null,null,null]],"ant":[[0,787,464,214,173,1733,386,2339,456,1759,490,109,1100,49,196,1318,514,817,0,182,799,419,271,1048,27,583,1000,247,9029,5153,972],[657,1359,1049,3235,2100,569,825,738,198,1443,2277,477,949,566,341,230,789,764,2580,1193,1635,1221,197,2083,1963,2531,6270,11014,null,null,null],[0,427,703,2914,1660,2249,602,692,946,4030,1048,830,2703,2270,63,345,2528,1733,3331,1349,2364,351,860,6104,1080,2919,1125,2199,506,1043,2024],[2275,2659,2659,1385,406,255,1793,902,830,3217,2492,1089,1267,878,1370,1500,958,406,1033,936,2074,2541,627,3737,3116,1592,2504,3556,5113,3868,null],[2874,3771,11,1596,1073,3661,298,1067,1740,2777,737,2277,2240,1674,2276,668,246,506,2222,2806,2883,1296,2191,1311,610,5323,3260,2327,2278,6233,3491],[66,1632,1996,1950,621,603,0,429,493,3173,2431,1770,1301,186,32,1792,2423,1100,2349,4870,823,1449,3029,2568,2587,2236,3896,4513,2543,5424,null],[737,1083,1210,839,1608,649,2596,1528,3752,3953,2734,2153,848,2546,1546,1107,680,3061,717,1985,3709,2323,2264,2944,2165,1634,954,1938,3869,7296,2377],[2123,1050,99,3023,1861,1771,1948,1991,1128,1935,2676,851,2325,580,1457,880,512,1323,2314,4818,2720,1986,325,485,3775,3469,4945,3996,4784,3806,1427],[1525,1486,2760,2357,2093,1016,1533,2066,2623,3099,1408,1627,433,733,1896,115,1463,833,1629,3039,2257,3035,4245,1842,954,1752,2458,1731,4924,7139,null],[2904,1763,911,595,413,1497,1157,879,1091,1868,1563,885,431,1589,2175,473,2622,723,1769,5579,4037,2017,2250,1017,514,208,2910,1898,1604,3183,7215],[437,538,2044,751,991,1166,1907,547,688,4814,2726,1749,652,1983,1516,1451,906,680,1903,1325,1878,1436,1170,2098,3264,2387,228,11442,4887,3062,null],[159,361,1639,961,1183,355,358,2420,3037,2112,1417,754,571,180,689,398,92,0,594,1099,1918,1008,1482,424,818,333,2044,1450,1847,2516,4213]],"archivo":"Reporte Ventas Diarias BLEN USA 2026.xlsx","leido":"2026-12-22T16:47:49.213Z"}</script>
 <script>
 // Lee la hoja "Ventas Diarias" (matriz DÍA x mes, 2026 | 2025 | %Var) y devuelve los datos base.
 // Solo toma la venta diaria; todos los totales e indicadores se recalculan en el tablero.
@@ -222,7 +226,7 @@ var ABR = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Di
 var D = null, R = null, mesSel = 0, graf = {}, pendiente = false;
 var $ = function(id){ return document.getElementById(id); };
 var usd = function(v){ return v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US"); };
-var pct = function(v){ return v == null ? "s/d" : (v > 0 ? "+" : "") + (v*100).toFixed(1) + "%"; };
+var pct = function(v){ return v == null ? "s/d" : v > 9.99 ? ">999%" : (v > 0 ? "+" : "") + (v*100).toFixed(1) + "%"; };
 var vari = function(a,b){ return (a == null || b == null || b === 0) ? null : a/b - 1; };
 var suma = function(a){ var s = 0; a.forEach(function(v){ if(v != null) s += v; }); return s; };
 function pill(v){ var c = v == null ? "nd" : (v >= 0 ? "sube" : "baja"); var f = v == null ? "" : (v >= 0 ? "▲ " : "▼ "); return '<span class="pill ' + c + '">' + f + pct(v) + "</span>"; }
@@ -232,7 +236,7 @@ function calcular(){
   var r = {mes:[]}, ultMes = -1;
   for(var m=0; m<12; m++){
     var a = D.act[m], b = D.ant[m], ult = 0;
-    for(var d=0; d<31; d++){ if(a[d] != null) ult = d+1; }
+    for(var d=0; d<31; d++){ if(a[d] > 0) ult = d+1; }
     if(ult > 0) ultMes = m;
     var comp = 0; for(var k=0; k<ult; k++){ if(b[k] != null) comp += b[k]; }
     var nA = a.filter(function(v){ return v != null; }), nB = b.filter(function(v){ return v != null; });
@@ -248,6 +252,8 @@ function calcular(){
     if(i <= ultMes){ r.acum += r.mes[i].tot; r.acumAnt += (i < ultMes ? r.mes[i].totAnt : r.mes[i].comp); }
     if(r.mes[i].ult > 0){ r.conDatos++; if(r.mes[i].tot > r.mes[i].comp) r.crece++; }
   }
+  r.compTot = 0; r.nAct = 0; r.nAnt = 0; r.totAct = 0;
+  for(var q=0; q<12; q++){ r.compTot += r.mes[q].comp; r.totAct += r.mes[q].tot; D.act[q].forEach(function(v){ if(v != null) r.nAct++; }); D.ant[q].forEach(function(v){ if(v != null) r.nAnt++; }); }
   var frac = ultMes + r.ultDia / diasMes(D.anio, ultMes);
   r.promMes = r.acum / frac; r.promMesAnt = r.acumAnt / frac;
   r.diasRest = 0; for(var j=ultMes; j<12; j++){ r.diasRest += diasMes(D.anio, j) - (j === ultMes ? r.ultDia : 0); }
@@ -360,9 +366,12 @@ function pintarGraficas(){
 function pintarTabla(){
   var h = '<thead><tr><th class="dia" rowspan="2">DÍA</th>';
   MESES.forEach(function(m, i){ h += '<th colspan="3" class="ini' + (i === mesSel ? " msel" : "") + '" style="text-align:center">' + m + "</th>"; });
+  h += '<th colspan="3" class="ini acT">Acumulado año</th>';
   h += '</tr><tr class="s">';
   MESES.forEach(function(){ h += '<th class="ini">' + D.anio + "</th><th>" + D.anioAnt + "</th><th>%Var</th>"; });
+  h += '<th class="ini ac ac1">' + D.anio + '</th><th class="ac ac2">' + D.anioAnt + '</th><th class="ac ac3">%Var</th>';
   h += "</tr></thead><tbody>";
+  var acum = function(a, b){ var v = vari(a, b); return '<td class="ini ac ac1">' + usd(a) + '</td><td class="ac ac2">' + usd(b) + '</td><td class="ac ac3 v ' + (v == null ? "" : v >= 0 ? "sube" : "baja") + '">' + (v == null ? "" : pct(v)) + "</td>"; };
   var celdaVar = function(v, s){ return '<td class="v ' + (v == null ? "" : v >= 0 ? "sube" : "baja") + s + '">' + (v == null ? "" : pct(v)) + "</td>"; };
   for(var d=0; d<31; d++){
     h += '<tr><td class="dia">' + (d+1) + "</td>";
@@ -371,12 +380,13 @@ function pintarTabla(){
       var ca = a === 0 ? " cero" : (a != null && R.mes[m].diaMax === d+1 ? " max" : "");
       h += '<td class="ini' + s + ca + '">' + (a == null ? "" : usd(a)) + '</td><td class="' + s + '">' + (b == null ? "" : usd(b)) + "</td>" + celdaVar(vari(a, b), s);
     }
-    h += "</tr>";
+    var sa = 0, sb = 0; for(var k=0; k<12; k++){ sa += D.act[k][d] || 0; sb += D.ant[k][d] || 0; }
+    h += acum(sa, sb) + "</tr>";
   }
-  var fila = function(n, fa, fb){ var t = '<tr class="tot"><td class="dia">' + n + "</td>"; for(var m=0; m<12; m++){ var a = fa(R.mes[m]), b = fb(R.mes[m]), s = m === mesSel ? " msel" : ""; t += '<td class="ini' + s + '">' + usd(a) + '</td><td class="' + s + '">' + usd(b) + "</td>" + celdaVar(vari(a, b), s); } return t + "</tr>"; };
-  h += fila("Total", function(x){ return x.tot; }, function(x){ return x.totAnt; });
-  h += fila("Comp.", function(x){ return x.tot; }, function(x){ return x.comp; });
-  h += fila("Prom.", function(x){ return x.prom; }, function(x){ return x.promAnt; });
+  var fila = function(n, fa, fb, ta, tb){ var t = '<tr class="tot"><td class="dia">' + n + "</td>"; for(var m=0; m<12; m++){ var a = fa(R.mes[m]), b = fb(R.mes[m]), s = m === mesSel ? " msel" : ""; t += '<td class="ini' + s + '">' + usd(a) + '</td><td class="' + s + '">' + usd(b) + "</td>" + celdaVar(vari(a, b), s); } return t + acum(ta, tb) + "</tr>"; };
+  h += fila("Total", function(x){ return x.tot; }, function(x){ return x.totAnt; }, R.totAct, R.anioAnt);
+  h += fila("Comp.", function(x){ return x.tot; }, function(x){ return x.comp; }, R.totAct, R.compTot);
+  h += fila("Prom.", function(x){ return x.prom; }, function(x){ return x.promAnt; }, R.nAct ? R.totAct/R.nAct : null, R.nAnt ? R.anioAnt/R.nAnt : null);
   $("tabla").innerHTML = h + "</tbody>";
 }
 
